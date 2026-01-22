@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voxell - Wellington Architecture Studio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ============================================
+         NAVIGATION - Hamburger menu like current site
+         ============================================ -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Voxell</a>
+            <!-- Hamburger menu button -->
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Navigation (slides out) -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <nav class="sidebar-nav">
+                <!-- CHANGED: Was "1 Services" → Now "Expertise" (no number) -->
+                <a href="expertise.html" class="sidebar-link">Expertise</a>
+                <!-- CHANGED: Was "2 Projects" → Now "Projects" (no number) -->
+                <a href="#projects" class="sidebar-link">Projects</a>
+                <!-- CHANGED: Was "3 Practice" → Now "Practice" (no number) -->
+                <a href="#practice" class="sidebar-link">Practice</a>
+                <!-- CHANGED: Was "4 Ideas" → Now "Ideas" (no number) -->
+                <a href="ideas.html" class="sidebar-link">Ideas</a>
+                <!-- CHANGED: Was "5 Contact" → Now "Contact" (no number) -->
+                <a href="#contact" class="sidebar-link">Contact</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>info@voxell.co.nz</p>
+                <p>(04) 4711 554</p>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================
+         HERO SECTION - Full bleed image
+         CHANGE: Added subtitle "Wellington Architecture Studio"
+         CHANGE: Added dual CTAs (was just "BRIEF US")
+         CHANGE: Added credentials display at bottom
+         ============================================ -->
+    <section class="hero hero--fullbleed">
+        <!-- Main centered content -->
+        <div class="hero-content" style="text-align: center; max-width: 800px;">
+            <span class="hero-label">Wellington Architecture Studio</span>
+            
+            <h1 class="hero-title">Voxell</h1>
+            
+            <!-- UPDATED: New tagline aligned with brief messaging -->
+            <p class="hero-description">
+                Architecture that delivers. We balance design excellence with 
+                commercial outcomes—creating spaces that perform.
+            </p>
+        </div>
+        
+        <!-- Bottom section - CTAs and credentials -->
+        <div class="hero-bottom">
+            <div class="hero-ctas">
+                <a href="#brief" class="btn btn-primary--dark">Start Your Brief</a>
+                <a href="tel:044711554" class="btn btn--dark">Call Us: (04) 4711 554</a>
+            </div>
+            
+            <div class="hero-credentials">
+                <span class="credential">ADNZ Member</span>
+                <span class="credential">NZIA</span>
+                <span class="credential">Homestar Accredited</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTORS LIST (Like current homepage)
+         Shows numbered list with arrows
+         CHANGE: Removing numbers per brief
+         ============================================ -->
+    <section class="sectors-list">
+        <div class="sectors-list-container">
+            <p class="sectors-list-intro">
+                Voxell is creating innovative architectural outcomes that leave an enduring impact on the world.
+            </p>
+            
+            <!-- CHANGED: Removing number prefixes -->
+            <a href="#" class="sector-list-item">
+                <span class="sector-list-name">Homes</span>
+                <span class="sector-list-arrow">→</span>
+            </a>
+            <a href="multi-residential.html" class="sector-list-item">
+                <span class="sector-list-name">Multi Residential</span>
+                <span class="sector-list-arrow">→</span>
+            </a>
+            <a href="#" class="sector-list-item">
+                <span class="sector-list-name">Commercial</span>
+                <span class="sector-list-arrow">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SERVICE/SECTOR CARDS (Grid view like Projects page)
+         ============================================ -->
+    <section class="sectors">
+        <div class="sectors-container">
+            
+            <!-- CARD 1 -->
+            <!-- CHANGED: Was "1 Houses" → Now "Homes" (no number) -->
+            <div class="sector-card" data-sector="homes">
+                <div class="sector-images">
+                    <div class="sector-image"></div>
+                    <div class="sector-image"></div>
+                </div>
+                <div class="sector-content">
+                    <!-- CHANGED: "Houses" → "Homes" -->
+                    <h2 class="sector-title">Homes</h2>
+                    <!-- CHANGED: Updated copy -->
+                    <p class="sector-description">
+                        We design bespoke homes that balance timeless elegance with modern living. 
+                        From new builds to renovations, we guide you through a seamless design 
+                        process tailored to your vision.
+                    </p>
+                    <!-- CHANGED: Link goes to /homes (was /services/houses) -->
+                    <a href="#" class="sector-link">Explore Homes →</a>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <!-- CHANGED: Was "2 Multi Residential" → Now "Multi-Residential" (no number) -->
+            <div class="sector-card" data-sector="multi-residential">
+                <div class="sector-images">
+                    <div class="sector-image"></div>
+                    <div class="sector-image"></div>
+                </div>
+                <div class="sector-content">
+                    <h2 class="sector-title">Multi-Residential</h2>
+                    <!-- CHANGED: Updated copy with developer focus -->
+                    <p class="sector-description">
+                        We partner with property developers to deliver medium-density housing 
+                        that optimizes yield without compromising quality. Our expertise spans 
+                        infill housing, townhouses, and apartments.
+                    </p>
+                    <a href="multi-residential.html" class="sector-link">Explore Multi-Residential →</a>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <!-- CHANGED: Was "3 Commercial" → Now "Commercial" (no number) -->
+            <div class="sector-card" data-sector="commercial">
+                <div class="sector-images">
+                    <div class="sector-image"></div>
+                    <div class="sector-image"></div>
+                </div>
+                <div class="sector-content">
+                    <h2 class="sector-title">Commercial</h2>
+                    <!-- CHANGED: Updated copy with rollout capability -->
+                    <p class="sector-description">
+                        From workplace fitouts to national rollout programs, we deliver 
+                        commercial architecture that balances design excellence with ROI. 
+                        Single point of contact, cost predictability, proven results.
+                    </p>
+                    <a href="#" class="sector-link">Explore Commercial →</a>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- ============================================
+         TESTIMONIALS
+         CHANGE: Added project name to attribution
+         ============================================ -->
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <h2 class="section-title" style="color: rgba(255,255,255,0.6);">Client Testimonials</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial">
+                    <blockquote>
+                        Zak and the team also worked really well with other professionals 
+                        like the planner and surveyors, there seemed to be a really good flow 
+                        which meant I didn't have to chase things up, instead, I was proactively 
+                        kept up to date.
+                    </blockquote>
+                    <cite>
+                        <strong>Sam Faisandier</strong>
+                        <!-- NEW: Added project name -->
+                        <span>Property Developer — Mills Street</span>
+                    </cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CTA SECTION
+         CHANGE: Updated headline (was "TURN YOUR VISION INTO A BRIEF")
+         CHANGE: Dual CTAs (was single button)
+         ============================================ -->
+    <section class="cta-section" id="brief">
+        <div class="cta-container">
+            <!-- CHANGED: Updated headline -->
+            <h2>Ready to Start Your Project?</h2>
+            <p>Start with a free consultation. Our design team will guide you to define 
+               the scope of your project and craft a detailed proposal.</p>
+            
+            <!-- CHANGED: Two buttons instead of one -->
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">Start Your Brief Online</a>
+                <a href="tel:044711554" class="btn">Call: (04) 4711 554</a>
+            </div>
+            
+            <p class="cta-email">Or email us at <a href="mailto:info@voxell.co.nz">info@voxell.co.nz</a></p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         NEW: Newsletter signup
+         NEW: Credentials section
+         ============================================ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <span class="logo">Voxell</span>
+                    <p>2/85 The Terrace<br>Wellington, New Zealand</p>
+                    <p style="margin-top: 1rem;">
+                        <a href="mailto:info@voxell.co.nz">info@voxell.co.nz</a><br>
+                        <a href="tel:044711554">(04) 4711 554</a>
+                    </p>
+                </div>
+                
+                <!-- NEW: Newsletter signup -->
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+                
+                <!-- NEW: Credentials (were only © line before) -->
+                <div class="footer-credentials">
+                    <h4>Credentials</h4>
+                    <div class="credential-badges">
+                        <span>ADNZ Member</span>
+                        <span>NZIA</span>
+                        <span>NZGBC</span>
+                        <span>Homestar Accredited</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 Voxell</p>
+                <div class="footer-socials">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for sidebar toggle -->
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        navToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('open');
+            navToggle.classList.toggle('open');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('open');
+            navToggle.classList.remove('open');
+        });
+    </script>
+</body>
+</html>

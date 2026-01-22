@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Residential - Voxell Architecture</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation - Hamburger menu -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Voxell</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <nav class="sidebar-nav">
+                <a href="expertise.html" class="sidebar-link">Expertise</a>
+                <a href="#projects" class="sidebar-link">Projects</a>
+                <a href="#practice" class="sidebar-link">Practice</a>
+                <a href="ideas.html" class="sidebar-link">Ideas</a>
+                <a href="#contact" class="sidebar-link">Contact</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>info@voxell.co.nz</p>
+                <p>(04) 4711 554</p>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Hero -->
+    <section class="sector-hero">
+        <h1>Multi-Residential</h1>
+        <p class="tagline">Development-focused architecture that optimises yield without compromising quality. We understand the economics of medium density.</p>
+    </section>
+
+    <!-- Three Column Sector Grid -->
+    <section class="sector-grid" id="sectorGrid">
+        <!-- Left Column: Sectors List -->
+        <div class="sector-grid-column">
+            <p class="sector-grid-label">Sectors</p>
+            
+            <a href="#" class="sector-list-link active" data-sector="infill">Infill Housing</a>
+            <a href="#" class="sector-list-link" data-sector="townhouses">Townhouses</a>
+            <a href="#" class="sector-list-link" data-sector="apartments">Apartments</a>
+            <a href="#" class="sector-list-link" data-sector="urban-planning">Urban Planning</a>
+        </div>
+        
+        <!-- Middle Column: Sector Details -->
+        <div class="sector-grid-column">
+            <p class="sector-grid-label">Details</p>
+            
+            <!-- Infill Housing Detail -->
+            <div class="sector-detail active" data-detail="infill">
+                <h3 class="sector-detail-title">Infill Housing</h3>
+                <p class="sector-detail-text">Maximising site potential under MDRS. From dual units to comprehensive infill developments, we navigate the regulations to deliver yield. Our Pre-Consent QA catches issues before council does, speeding up your approvals.</p>
+                <div class="sector-detail-actions">
+                    <a href="#download-pdf" class="sector-detail-link">
+                        <span class="icon">📄</span> Download: Development Feasibility Checklist
+                    </a>
+                    <a href="#offer" class="sector-detail-link">
+                        <span class="icon">→</span> Pre-Purchase Site Assessment
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Townhouses Detail -->
+            <div class="sector-detail" data-detail="townhouses">
+                <h3 class="sector-detail-title">Townhouses</h3>
+                <p class="sector-detail-text">Medium density done right. Thoughtful townhouse design that creates genuine communities while meeting market expectations. We optimise for yield and cost, not just design awards.</p>
+                <div class="sector-detail-actions">
+                    <a href="#download-pdf" class="sector-detail-link">
+                        <span class="icon">📄</span> Download: Townhouse Development Guide
+                    </a>
+                    <a href="#offer" class="sector-detail-link">
+                        <span class="icon">→</span> Pre-Purchase Site Assessment
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Apartments Detail -->
+            <div class="sector-detail" data-detail="apartments">
+                <h3 class="sector-detail-title">Apartments</h3>
+                <p class="sector-detail-text">From boutique buildings to larger developments. Apartment design that balances efficiency, amenity, and market appeal. We understand development economics and design for commercial outcomes.</p>
+                <div class="sector-detail-actions">
+                    <a href="#download-pdf" class="sector-detail-link">
+                        <span class="icon">📄</span> Download: Apartment Feasibility Template
+                    </a>
+                    <a href="#offer" class="sector-detail-link">
+                        <span class="icon">→</span> Pre-Purchase Site Assessment
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Urban Planning Detail -->
+            <div class="sector-detail" data-detail="urban-planning">
+                <h3 class="sector-detail-title">Urban Planning</h3>
+                <p class="sector-detail-text">Strategic masterplanning for residential precincts and communities. We develop high-performing masterplans that optimize land use while creating vibrant, connected communities. Our approach considers density, feasibility, and long-term value.</p>
+                <div class="sector-detail-actions">
+                    <a href="#download-pdf" class="sector-detail-link">
+                        <span class="icon">📄</span> Download: Masterplanning Overview
+                    </a>
+                    <a href="#offer" class="sector-detail-link">
+                        <span class="icon">→</span> Site Masterplan Consultation
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column: Project Images -->
+        <div class="sector-grid-column image-column">
+            <div class="sector-project-image active" data-image="infill">
+                <img src="Infill Housing.webp" alt="Infill Housing Project">
+                <a href="projects.html" class="sector-project-link">
+                    <span>View Projects</span>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+            <div class="sector-project-image" data-image="townhouses">
+                <img src="Townhouses.webp" alt="Townhouse Project">
+                <a href="projects.html" class="sector-project-link">
+                    <span>View Projects</span>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+            <div class="sector-project-image" data-image="apartments">
+                <img src="Apartments.webp" alt="Apartment Project">
+                <a href="projects.html" class="sector-project-link">
+                    <span>View Projects</span>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+            <div class="sector-project-image" data-image="urban-planning">
+                <img src="Masterplanning.webp" alt="Urban Planning Project">
+                <a href="projects.html" class="sector-project-link">
+                    <span>View Projects</span>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Rollup - Horizontal Scroll -->
+    <section class="process-rollup" id="processSection">
+        <div class="process-rollup-container">
+            <div class="process-rollup-header">
+                <p class="process-rollup-title">The Development Process</p>
+                <p class="process-rollup-subtitle">For Your Project</p>
+            </div>
+            
+            <!-- Numbers row - horizontal scroll -->
+            <div class="process-steps" id="processSteps">
+                <div class="process-step active" data-step="1">
+                    <div class="process-step-number">1</div>
+                    <span class="click-hint">Click</span>
+                </div>
+                <div class="process-step" data-step="2">
+                    <div class="process-step-number">2</div>
+                    <span class="click-hint">Click</span>
+                </div>
+                <div class="process-step" data-step="3">
+                    <div class="process-step-number">3</div>
+                    <span class="click-hint">Click</span>
+                </div>
+                <div class="process-step" data-step="4">
+                    <div class="process-step-number">4</div>
+                    <span class="click-hint">Click</span>
+                </div>
+                <div class="process-step" data-step="5">
+                    <div class="process-step-number">5</div>
+                    <span class="click-hint">Click</span>
+                </div>
+                <div class="process-step" data-step="6">
+                    <div class="process-step-number">6</div>
+                    <span class="click-hint">Click</span>
+                </div>
+                <div class="process-step" data-step="7">
+                    <div class="process-step-number">7</div>
+                    <span class="click-hint">Click</span>
+                </div>
+            </div>
+            
+            <!-- Content area below numbers -->
+            <div class="process-content-area">
+                <div class="process-detail active" data-process="1">
+                    <h4 class="process-detail-title">Pre-Design<br>& Feasibility</h4>
+                    <p>For developers, this phase is critical. We analyse your site's potential, assess bulk and location compliance, and provide realistic yield expectations.</p>
+                    <p>Our feasibility assessments help you make informed acquisition decisions with confidence in the numbers.</p>
+                </div>
+                <div class="process-detail" data-process="2">
+                    <h4 class="process-detail-title">Preliminary<br>Design</h4>
+                    <p>Exploring design options that maximise your return while creating quality living environments.</p>
+                    <p>We balance unit mix, amenity, and construction efficiency to optimise your development economics.</p>
+                </div>
+                <div class="process-detail" data-process="3">
+                    <h4 class="process-detail-title">Developed<br>Design</h4>
+                    <p>Locking in the design with detailed drawings and specifications.</p>
+                    <p>We coordinate with your quantity surveyor to ensure the design aligns with your budget and programme targets.</p>
+                </div>
+                <div class="process-detail" data-process="4">
+                    <h4 class="process-detail-title">Building Consent<br>Documentation</h4>
+                    <p>Our Pre-Consent QA process catches issues before council does, reducing RFIs and speeding up approval.</p>
+                    <p>We manage consultant coordination and council liaison to keep your programme on track.</p>
+                </div>
+                <div class="process-detail" data-process="5">
+                    <h4 class="process-detail-title">Tender</h4>
+                    <p>Comprehensive tender documentation that enables accurate builder pricing.</p>
+                    <p>We help you evaluate tenders and select contractors who understand the quality and efficiency your project demands.</p>
+                </div>
+                <div class="process-detail" data-process="6">
+                    <h4 class="process-detail-title">Construction<br>Observation</h4>
+                    <p>Regular site visits to protect your investment. We review progress against the design intent, manage variations, and ensure quality is maintained throughout construction.</p>
+                    <p>Optional but recommended for complex developments.</p>
+                </div>
+                <div class="process-detail" data-process="7">
+                    <h4 class="process-detail-title">Project<br>Completion</h4>
+                    <p>Final inspections, defects period management, and handover documentation.</p>
+                    <p>We ensure your development is completed to specification and ready for settlement or sale.</p>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <span>← Scroll to navigate →</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition: Two-Column Driver Section with Auto-Rotation -->
+    <section class="drivers-section" id="driversSection">
+        <div class="drivers-container">
+            <div class="drivers-header">
+                <p class="drivers-label">We Know What Drives Your Decisions When Selecting an Architect</p>
+                <div class="drivers-nav">
+                    <button class="drivers-nav-btn prev-btn">←</button>
+                    <button class="drivers-nav-btn next-btn">→</button>
+                </div>
+            </div>
+            
+            <!-- Driver Slides -->
+            <div class="drivers-slides">
+                <div class="driver-slide drivers-content active" data-driver="1">
+                    <div class="driver-title-column">
+                        <h3>ROI<br>Optimization</h3>
+                    </div>
+                    <div class="driver-description-column">
+                        <p>We design with yield at the forefront. Our team uses proprietary BIM workflows and automated area calculations to test multiple layout options rapidly, ensuring you're extracting maximum value from every square metre.</p>
+                        <p>Our feasibility models include detailed cost analysis, helping you make data-driven decisions about unit mix, specification levels, and phasing strategies.</p>
+                        <p class="attribution">Pre-Consent QA Dashboard • Client Portal • BIM Automation</p>
+                    </div>
+                </div>
+                
+                <div class="driver-slide drivers-content" data-driver="2">
+                    <div class="driver-title-column">
+                        <h3>Speed<br>to Consent</h3>
+                    </div>
+                    <div class="driver-description-column">
+                        <p>Time is money in development. Our Pre-Consent QA process catches issues before council does, dramatically reducing RFIs and processing time. We manage consultant coordination through our Consultant Hub, eliminating bottlenecks.</p>
+                        <p>We've developed templates and workflows specific to MDRS requirements, allowing faster documentation without sacrificing quality.</p>
+                        <p class="attribution">Pre-Consent QA • Consultant Hub • MDRS Templates</p>
+                    </div>
+                </div>
+                
+                <div class="driver-slide drivers-content" data-driver="3">
+                    <div class="driver-title-column">
+                        <h3>Cost<br>Certainty</h3>
+                    </div>
+                    <div class="driver-description-column">
+                        <p>Predictable fees, no surprises. Our fixed-price feasibility packages give you clarity upfront. We work alongside your QS from day one, iterating designs against budget targets before committing to detailed documentation.</p>
+                        <p>Our Client Portal provides real-time visibility into project progress and upcoming milestones, so you always know where you stand.</p>
+                        <p class="attribution">Fixed-Price Packages • Client Portal • QS Collaboration</p>
+                    </div>
+                </div>
+                
+                <div class="driver-slide drivers-content" data-driver="4">
+                    <div class="driver-title-column">
+                        <h3>Proven<br>Track Record</h3>
+                    </div>
+                    <div class="driver-description-column">
+                        <p>We've partnered with developers on projects like Bushland Grove, Brown Owl, and the Faisandier developments. These relationships span multiple projects because we deliver consistently.</p>
+                        <p>Our portfolio demonstrates both design quality and commercial success — developments that sell well and perform as promised.</p>
+                        <p class="attribution">Bushland Grove • Brown Owl • Faisandier Partnership</p>
+                    </div>
+                </div>
+                
+                <div class="driver-slide drivers-content" data-driver="5">
+                    <div class="driver-title-column">
+                        <h3>Development<br>Economics</h3>
+                    </div>
+                    <div class="driver-description-column">
+                        <p>We speak your language — yield, GFA, cost per sqm, settlement timing. Development economics is central to our design approach, not an afterthought.</p>
+                        <p>Our team includes professionals who've worked developer-side, bringing insider understanding of what makes projects viable and bankable.</p>
+                        <p class="attribution">Developer Mindset • Bankability Focus • Market Understanding</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="drivers-progress">
+                <span class="drivers-dot active" data-driver="1"></span>
+                <span class="drivers-dot" data-driver="2"></span>
+                <span class="drivers-dot" data-driver="3"></span>
+                <span class="drivers-dot" data-driver="4"></span>
+                <span class="drivers-dot" data-driver="5"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points: Accordion Style (Olive Background) -->
+    <section class="accordion-section" id="painPointsSection">
+        <div class="accordion-container">
+            <p class="accordion-section-title">Challenges We Address</p>
+            
+            <ul class="accordion-list">
+                <li class="accordion-item active" data-item="1">
+                    <div class="accordion-header">
+                        <span class="accordion-number">1</span>
+                        <div class="accordion-title-group">
+                            <h4 class="accordion-title">Consent Delays</h4>
+                            <span class="accordion-hint">click to expand the panel</span>
+                        </div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Council processes slow projects down and erode margins. Every week of delay costs money.</p>
+                            <p>Our Pre-Consent QA catches issues before they cause RFIs and delays. We've reduced average consent processing times by 30% compared to industry averages through systematic documentation review and proactive council liaison.</p>
+                        </div>
+                    </div>
+                </li>
+                
+                <li class="accordion-item" data-item="2">
+                    <div class="accordion-header">
+                        <span class="accordion-number">2</span>
+                        <div class="accordion-title-group">
+                            <h4 class="accordion-title">Design That Doesn't Optimise Yield</h4>
+                        </div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Some architects prioritise design awards over commercial outcomes. Beautiful but unbuildable designs don't help your bottom line.</p>
+                            <p>We design for yield first, then make it beautiful. Our iterative process tests multiple layouts against your feasibility model, ensuring every design decision is commercially justified.</p>
+                        </div>
+                    </div>
+                </li>
+                
+                <li class="accordion-item" data-item="3">
+                    <div class="accordion-header">
+                        <span class="accordion-number">3</span>
+                        <div class="accordion-title-group">
+                            <h4 class="accordion-title">Communication Gaps</h4>
+                        </div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Being kept in the dark frustrates developers and creates unnecessary risk. Not knowing where your project stands makes planning impossible.</p>
+                            <p>Our Client Portal provides real-time visibility into project progress. Our Consultant Hub coordinates all consultants in one place, eliminating information silos and keeping everyone aligned.</p>
+                        </div>
+                    </div>
+                </li>
+                
+                <li class="accordion-item" data-item="4">
+                    <div class="accordion-header">
+                        <span class="accordion-number">4</span>
+                        <div class="accordion-title-group">
+                            <h4 class="accordion-title">Unexpected Costs</h4>
+                        </div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Fee blowouts derail budgets and erode trust. Scope creep and undefined deliverables lead to unpleasant surprises.</p>
+                            <p>Our fixed-price feasibility packages give you certainty upfront. Clear scope definitions and milestone-based payments mean you know exactly what you're getting and when.</p>
+                        </div>
+                    </div>
+                </li>
+                
+                <li class="accordion-item" data-item="5">
+                    <div class="accordion-header">
+                        <span class="accordion-number">5</span>
+                        <div class="accordion-title-group">
+                            <h4 class="accordion-title">MDRS Complexity</h4>
+                        </div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>New regulations create opportunity and confusion. Understanding what's actually achievable under MDRS requires deep expertise.</p>
+                            <p>We have extensive experience with medium density requirements across multiple councils. We know the edge cases, the council preferences, and how to maximise your entitlement while managing risk.</p>
+                        </div>
+                    </div>
+                </li>
+                
+                <li class="accordion-item" data-item="6">
+                    <div class="accordion-header">
+                        <span class="accordion-number">6</span>
+                        <div class="accordion-title-group">
+                            <h4 class="accordion-title">Finding the Right Architect</h4>
+                        </div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Many architects don't understand development. Finding one who speaks your language and prioritises your commercial outcomes is challenging.</p>
+                            <p>We've worked developer-side and architect-side. We understand the pressures you face and design to address them. Our track record with repeat developer clients speaks to our alignment.</p>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Sustainability Callout -->
+    <section class="sustainability-callout">
+        <div class="sustainability-container">
+            <div class="sustainability-content">
+                <h3>Build Sustainably</h3>
+                <p>Differentiate your development with Homestar certification. Our Homestar Accredited professional integrates sustainable design from the outset. Energy modeling optimizes building performance, reducing running costs for your buyers and enhancing market appeal.</p>
+            </div>
+            <div class="sustainability-cta">
+                <a href="sustainability.html" class="btn btn-primary--dark">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="featured-projects">
+        <div class="featured-projects-container">
+            <h2>Featured Multi-Residential Projects</h2>
+            <div class="projects-grid">
+                <a href="#" class="project-card">
+                    <div class="project-image" style="background: var(--color-multi-res);"></div>
+                    <div class="project-info">
+                        <h4>Bushland Grove</h4>
+                        <span class="project-tag">Infill Housing</span>
+                    </div>
+                </a>
+                <a href="#" class="project-card">
+                    <div class="project-image" style="background: var(--color-multi-res);"></div>
+                    <div class="project-info">
+                        <h4>Brown Owl Development</h4>
+                        <span class="project-tag">Townhouses</span>
+                    </div>
+                </a>
+                <a href="#" class="project-card">
+                    <div class="project-image" style="background: var(--color-multi-res);"></div>
+                    <div class="project-info">
+                        <h4>Stellin Apartments</h4>
+                        <span class="project-tag">Apartments</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer CTA Section -->
+    <section class="offer-section" id="offer">
+        <div class="offer-container">
+            <p class="offer-label">Developer Offer</p>
+            <h2 class="offer-title">Pre-Purchase Site Assessment</h2>
+            <p class="offer-description">Thinking of buying a site? Get a fixed-price feasibility assessment including bulk and location diagram before you commit. Understand the development potential and make informed acquisition decisions.</p>
+            <a href="#" class="btn btn-primary--dark btn-large">Request Assessment</a>
+            <p class="offer-terms">T&Cs apply. Assessment scope confirmed at initial discussion.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <span class="logo">Voxell</span>
+                    <p>2/85 The Terrace<br>Wellington, New Zealand</p>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+                <div class="footer-credentials">
+                    <h4>Credentials</h4>
+                    <div class="credential-badges">
+                        <span>ADNZ Member</span>
+                        <span>NZIA</span>
+                        <span>NZGBC</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Voxell</p>
+                <div class="footer-socials">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Sectors Button -->
+    <button class="back-to-sectors" id="backToSectors">
+        ↑ Back to Sectors
+    </button>
+
+    <!-- Scripts -->
+    <script>
+        // Sidebar toggle
+        const navToggle = document.getElementById('navToggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        navToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('open');
+            navToggle.classList.toggle('open');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('open');
+            navToggle.classList.remove('open');
+        });
+
+        // Sector grid interaction with project images
+        const sectorLinks = document.querySelectorAll('.sector-list-link');
+        const sectorDetails = document.querySelectorAll('.sector-detail');
+        const sectorImages = document.querySelectorAll('.sector-project-image');
+
+        function updateSectorDisplay(sector) {
+            sectorLinks.forEach(l => l.classList.remove('active'));
+            document.querySelector(`[data-sector="${sector}"]`).classList.add('active');
+            
+            sectorDetails.forEach(d => d.classList.remove('active'));
+            document.querySelector(`[data-detail="${sector}"]`).classList.add('active');
+            
+            sectorImages.forEach(img => img.classList.remove('active'));
+            const projectImage = document.querySelector(`[data-image="${sector}"]`);
+            if (projectImage) projectImage.classList.add('active');
+        }
+
+        sectorLinks.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                updateSectorDisplay(link.dataset.sector);
+            });
+            
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                updateSectorDisplay(link.dataset.sector);
+            });
+        });
+
+        // Process steps interaction with horizontal scroll hijack
+        const processSection = document.getElementById('processSection');
+        const processSteps = document.querySelectorAll('.process-step');
+        const processDetails = document.querySelectorAll('.process-detail');
+        let currentStepIndex = 0;
+        const totalSteps = processSteps.length;
+
+        function showStep(index) {
+            if (index < 0) index = 0;
+            if (index >= totalSteps) index = totalSteps - 1;
+            
+            currentStepIndex = index;
+            
+            processSteps.forEach((s, i) => {
+                s.classList.toggle('active', i === index);
+            });
+            
+            const stepId = processSteps[index].dataset.step;
+            processDetails.forEach(d => d.classList.remove('active'));
+            const detail = document.querySelector(`[data-process="${stepId}"]`);
+            if (detail) detail.classList.add('active');
+        }
+
+        processSteps.forEach((step, index) => {
+            step.addEventListener('click', () => showStep(index));
+        });
+
+        let isInProcessSection = false;
+        let scrollTimeout;
+
+        function checkIfInProcessSection() {
+            const rect = processSection.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            isInProcessSection = rect.top < windowHeight * 0.3 && rect.bottom > windowHeight * 0.5;
+        }
+
+        window.addEventListener('scroll', checkIfInProcessSection);
+        checkIfInProcessSection();
+
+        processSection.addEventListener('wheel', (e) => {
+            checkIfInProcessSection();
+            if (!isInProcessSection) return;
+            
+            const scrollingDown = e.deltaY > 0;
+            const scrollingUp = e.deltaY < 0;
+            
+            if (currentStepIndex === 0 && scrollingUp) return;
+            if (currentStepIndex === totalSteps - 1 && scrollingDown) return;
+            
+            e.preventDefault();
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                if (scrollingDown) showStep(currentStepIndex + 1);
+                else if (scrollingUp) showStep(currentStepIndex - 1);
+            }, 50);
+        }, { passive: false });
+
+        processSection.setAttribute('tabindex', '0');
+        processSection.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                showStep(currentStepIndex + 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                showStep(currentStepIndex - 1);
+            }
+        });
+
+        // Back to sectors button
+        const backToSectors = document.getElementById('backToSectors');
+        const sectorGrid = document.getElementById('sectorGrid');
+
+        window.addEventListener('scroll', () => {
+            const gridBottom = sectorGrid.offsetTop + sectorGrid.offsetHeight;
+            
+            if (window.scrollY > gridBottom) {
+                backToSectors.classList.add('visible');
+            } else {
+                backToSectors.classList.remove('visible');
+            }
+        });
+
+        backToSectors.addEventListener('click', () => {
+            sectorGrid.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // ============================================
+        // Driver Carousel with Auto-Rotation
+        // ============================================
+        const driverSlides = document.querySelectorAll('.driver-slide');
+        const driverDots = document.querySelectorAll('.drivers-dot');
+        const driverPrevBtn = document.querySelector('.drivers-section .prev-btn');
+        const driverNextBtn = document.querySelector('.drivers-section .next-btn');
+        let currentDriverIndex = 0;
+        const totalDrivers = driverSlides.length;
+        let driverAutoRotate;
+
+        function showDriver(index) {
+            if (index < 0) index = totalDrivers - 1;
+            if (index >= totalDrivers) index = 0;
+            
+            currentDriverIndex = index;
+            
+            driverSlides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            
+            driverDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextDriver() {
+            showDriver(currentDriverIndex + 1);
+        }
+
+        function prevDriver() {
+            showDriver(currentDriverIndex - 1);
+        }
+
+        // Auto-rotate every 20 seconds
+        function startDriverAutoRotate() {
+            driverAutoRotate = setInterval(nextDriver, 20000);
+        }
+
+        function stopDriverAutoRotate() {
+            clearInterval(driverAutoRotate);
+        }
+
+        if (driverNextBtn) {
+            driverNextBtn.addEventListener('click', () => {
+                stopDriverAutoRotate();
+                nextDriver();
+                startDriverAutoRotate();
+            });
+        }
+
+        if (driverPrevBtn) {
+            driverPrevBtn.addEventListener('click', () => {
+                stopDriverAutoRotate();
+                prevDriver();
+                startDriverAutoRotate();
+            });
+        }
+
+        driverDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                stopDriverAutoRotate();
+                showDriver(index);
+                startDriverAutoRotate();
+            });
+        });
+
+        startDriverAutoRotate();
+
+        // ============================================
+        // Accordion Toggle
+        // ============================================
+        const accordionItems = document.querySelectorAll('.accordion-item');
+
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            
+            header.addEventListener('click', () => {
+                // Toggle active class
+                const wasActive = item.classList.contains('active');
+                
+                // Close all items
+                accordionItems.forEach(i => i.classList.remove('active'));
+                
+                // Open clicked item if it wasn't already open
+                if (!wasActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

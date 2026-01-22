@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expertise - Voxell Architecture</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Expertise page specific styles */
+        .expertise-hero {
+            background-image: url('Header.webp');
+            background-size: cover;
+            background-position: center;
+            min-height: 50vh;
+            position: relative;
+        }
+        
+        .expertise-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.2) 100%);
+        }
+        
+        .expertise-hero h1 {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Three equal columns with borders */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0;
+            background: var(--color-ivory);
+            border: 1px solid var(--color-border-light);
+            margin: 2rem;
+            max-width: calc(100% - 4rem);
+        }
+        
+        @media (max-width: 1024px) {
+            .expertise-grid {
+                grid-template-columns: 1fr;
+                margin: 1rem;
+                max-width: calc(100% - 2rem);
+            }
+        }
+        
+        /* Column styling with borders - FIXED height */
+        .expertise-column {
+            padding: 2rem;
+            border-right: 1px solid var(--color-border-light);
+            display: flex;
+            flex-direction: column;
+            height: 480px; /* Fixed height */
+            min-height: 480px;
+            max-height: 480px;
+            overflow: hidden;
+            background: var(--color-ivory);
+        }
+        
+        .expertise-column:last-child {
+            border-right: none;
+            padding: 0;
+        }
+        
+        @media (max-width: 1024px) {
+            .expertise-column {
+                border-right: none;
+                border-bottom: 1px solid var(--color-border-light);
+                height: auto;
+                min-height: 250px;
+                max-height: none;
+            }
+            
+            .expertise-column:last-child {
+                border-bottom: none;
+                min-height: 300px;
+            }
+        }
+        
+        .column-label {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-gray);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--color-border-light);
+        }
+        
+        /* Expertise list items */
+        .expertise-list-item {
+            padding: 0.875rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--color-charcoal);
+            font-size: var(--body1-size);
+            border-bottom: 1px solid transparent;
+        }
+        
+        .expertise-list-item:hover,
+        .expertise-list-item.active {
+            color: var(--color-green);
+        }
+        
+        .expertise-list-item.active {
+            font-weight: 500;
+        }
+        
+        /* Sectors flat list */
+        .sector-item {
+            padding: 0.75rem 0;
+            font-size: var(--body2-size);
+            color: var(--color-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .sector-item:hover {
+            color: var(--color-charcoal);
+        }
+        
+        .sector-item.active {
+            color: var(--color-charcoal);
+            font-weight: 500;
+        }
+        
+        .sector-item .arrow {
+            opacity: 0;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .sector-item:hover .arrow,
+        .sector-item.active .arrow {
+            opacity: 1;
+        }
+        
+        /* Hidden state for filtering */
+        .sector-item.hidden {
+            display: none;
+        }
+        
+        /* Column 3: Image - FIXED height to match other columns */
+        .sector-image-column {
+            background: var(--color-cream);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 480px;
+            min-height: 480px;
+            max-height: 480px;
+        }
+        
+        @media (max-width: 1024px) {
+            .sector-image-column {
+                height: 300px;
+                min-height: 300px;
+                max-height: 300px;
+            }
+        }
+        
+        .sector-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .sector-image.active {
+            opacity: 1;
+        }
+        
+        /* Expertise Description Section - below grid - SAME height as main grid, OLIVE background */
+        .expertise-description-section {
+            margin: 0 2rem 2rem;
+            padding: 2rem 3rem;
+            background: var(--color-green);
+            max-width: calc(100% - 4rem);
+            height: 480px;
+            min-height: 480px;
+            max-height: 480px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        
+        @media (max-width: 1024px) {
+            .expertise-description-section {
+                margin: 0 1rem 1rem;
+                max-width: calc(100% - 2rem);
+                height: auto;
+                min-height: auto;
+                max-height: none;
+                padding: 2rem;
+            }
+        }
+        
+        .expertise-desc {
+            display: none;
+        }
+        
+        .expertise-desc.active {
+            display: block;
+            max-width: 700px;
+        }
+        
+        .expertise-desc h3 {
+            font-size: var(--h4-size);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            margin-bottom: 1.5rem;
+            color: var(--color-white);
+            text-transform: uppercase;
+        }
+        
+        .expertise-desc p {
+            font-size: var(--body1-size);
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+        }
+        
+        /* Second grid - We Are / Skills / I Am A - FIXED height */
+        .identity-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0;
+            background: var(--color-ivory);
+            border: 1px solid var(--color-border-light);
+            margin: 0 2rem 2rem;
+            max-width: calc(100% - 4rem);
+        }
+        
+        @media (max-width: 1024px) {
+            .identity-grid {
+                grid-template-columns: 1fr;
+                margin: 0 1rem 1rem;
+                max-width: calc(100% - 2rem);
+            }
+        }
+        
+        .identity-column {
+            padding: 2rem;
+            border-right: 1px solid var(--color-border-light);
+            height: 480px;
+            min-height: 480px;
+            max-height: 480px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--color-ivory);
+        }
+        
+        .identity-column:last-child {
+            border-right: none;
+        }
+        
+        @media (max-width: 1024px) {
+            .identity-column {
+                border-right: none;
+                border-bottom: 1px solid var(--color-border-light);
+                height: auto;
+                min-height: 200px;
+                max-height: none;
+            }
+            
+            .identity-column:last-child {
+                border-bottom: none;
+            }
+        }
+        
+        /* Left column - We Are - Carousel style */
+        .we-are-label {
+            font-size: var(--body2-size);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-charcoal);
+            margin-bottom: 1.5rem;
+        }
+        
+        .we-are-carousel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .we-are-display {
+            position: relative;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .we-are-item {
+            position: absolute;
+            width: 100%;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            color: var(--color-charcoal);
+            line-height: 1.1;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .we-are-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .we-are-item.prev {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        
+        .we-are-item:hover {
+            color: var(--color-green);
+        }
+        
+        /* We Are carousel controls */
+        .we-are-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .we-are-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--color-border-light);
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--color-charcoal);
+            transition: all 0.3s ease;
+        }
+        
+        .we-are-btn:hover {
+            background: var(--color-charcoal);
+            color: var(--color-white);
+            border-color: var(--color-charcoal);
+        }
+        
+        .we-are-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .we-are-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-border-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .we-are-dot.active {
+            background: var(--color-charcoal);
+        }
+        
+        .we-are-dot:hover {
+            background: var(--color-gray);
+        }
+        
+        /* Middle column - Skills */
+        .skills-content {
+            display: none;
+        }
+        
+        .skills-content.active {
+            display: block;
+        }
+        
+        .skills-content p {
+            font-size: var(--body2-size);
+            line-height: 1.7;
+            color: var(--color-gray);
+        }
+        
+        /* Right column - I Am A - Carousel style */
+        .i-am-label {
+            font-size: var(--body2-size);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-charcoal);
+            margin-bottom: 1.5rem;
+        }
+        
+        .client-carousel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .client-display {
+            position: relative;
+            overflow: visible;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .client-item {
+            position: absolute;
+            width: 100%;
+            display: block;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            color: var(--color-charcoal);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            opacity: 0;
+            transform: translateY(30px);
+            line-height: 1.1;
+            padding: 0.5rem 0;
+        }
+        
+        .client-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .client-item.prev {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        
+        .client-item:hover {
+            color: var(--color-green);
+        }
+        
+        .client-item .arrow {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            margin-left: 0.5rem;
+            font-size: 0.7em;
+        }
+        
+        .client-item:hover .arrow {
+            opacity: 1;
+        }
+        
+        /* Carousel controls */
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .carousel-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--color-border-light);
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--color-charcoal);
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-btn:hover {
+            background: var(--color-charcoal);
+            color: var(--color-white);
+            border-color: var(--color-charcoal);
+        }
+        
+        .carousel-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-border-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-dot.active {
+            background: var(--color-charcoal);
+        }
+        
+        .carousel-dot:hover {
+            background: var(--color-gray);
+        }
+        
+        .scroll-hint {
+            font-size: 11px;
+            color: var(--color-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 1rem;
+            animation: pulseHint 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseHint {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation - Hamburger menu -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Voxell</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <nav class="sidebar-nav">
+                <a href="expertise.html" class="sidebar-link">Expertise</a>
+                <a href="#projects" class="sidebar-link">Projects</a>
+                <a href="#practice" class="sidebar-link">Practice</a>
+                <a href="ideas.html" class="sidebar-link">Ideas</a>
+                <a href="#contact" class="sidebar-link">Contact</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>info@voxell.co.nz</p>
+                <p>(04) 4711 554</p>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Hero with Header image -->
+    <section class="expertise-hero">
+        <div style="position: relative; z-index: 1; padding: 10rem 2rem 4rem; color: white;">
+            <h1 style="font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em;">Expertise</h1>
+        </div>
+    </section>
+
+    <!-- Three Column Grid -->
+    <section class="expertise-grid">
+        
+        <!-- Column 1: Expertise (What We Do) -->
+        <div class="expertise-column">
+            <p class="column-label">What We Do</p>
+            
+            <div class="expertise-list-item active" data-expertise="architecture">
+                Architecture
+            </div>
+            <div class="expertise-list-item" data-expertise="interiors">
+                Interior Architecture
+            </div>
+            <div class="expertise-list-item" data-expertise="masterplanning">
+                Masterplanning
+            </div>
+            <div class="expertise-list-item" data-expertise="sustainability">
+                Sustainability
+            </div>
+        </div>
+        
+        <!-- Column 2: Sectors (flat list, filtered by expertise hover) -->
+        <div class="expertise-column">
+            <p class="column-label">Sectors</p>
+            
+            <!-- All sectors in a flat list -->
+            <a href="homes.html" class="sector-item" data-image="New Builds.webp" data-expertise-filter="architecture sustainability" data-landing="homes">
+                <span>New Builds</span>
+                <span class="arrow">→</span>
+            </a>
+            <a href="homes.html" class="sector-item" data-image="Renovations.webp" data-expertise-filter="architecture interiors sustainability" data-landing="homes">
+                <span>Renovations</span>
+                <span class="arrow">→</span>
+            </a>
+            <a href="homes.html" class="sector-item" data-image="Workplace Fitouts.webp" data-expertise-filter="interiors" data-landing="homes">
+                <span>Interior Fitouts</span>
+                <span class="arrow">→</span>
+            </a>
+            <a href="multi-residential.html" class="sector-item" data-image="Infill Housing.webp" data-expertise-filter="architecture sustainability" data-landing="multi-residential">
+                <span>Infill Housing</span>
+                <span class="arrow">→</span>
+            </a>
+            <a href="multi-residential.html" class="sector-item" data-image="Townhouses.webp" data-expertise-filter="architecture sustainability" data-landing="multi-residential">
+                <span>Townhouses</span>
+                <span class="arrow">→</span>
+            </a>
+            <a href="multi-residential.html" class="sector-item" data-image="Apartments.webp" data-expertise-filter="architecture sustainability" data-landing="multi-residential">
+                <span>Apartments</span>
+                <span class="arrow">→</span>
+            </a>
+            <a href="commercial.html" class="sector-item" data-image="Workplace Fitouts.webp" data-expertise-filter="architecture interiors" data-landing="commercial">
+                <span>Commercial Fitouts</span>
+                <span class="arrow">→</span>
+            </a>
+            <a href="commercial.html" class="sector-item" data-image="Mixed-Use.webp" data-expertise-filter="architecture sustainability" data-landing="commercial">
+                <span>Industrial</span>
+                <span class="arrow">→</span>
+            </a>
+            <a href="commercial.html" class="sector-item" data-image="Mixed-Use.webp" data-expertise-filter="architecture sustainability" data-landing="commercial">
+                <span>Mixed-Use</span>
+                <span class="arrow">→</span>
+            </a>
+            <a href="commercial.html" class="sector-item" data-image="Masterplanning.webp" data-expertise-filter="masterplanning" data-landing="commercial">
+                <span>Urban Planning</span>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+        
+        <!-- Column 3: Image -->
+        <div class="expertise-column sector-image-column">
+            <img src="New Builds.webp" alt="New Builds" class="sector-image active" data-image="New Builds.webp">
+            <img src="Renovations.webp" alt="Renovations" class="sector-image" data-image="Renovations.webp">
+            <img src="Workplace Fitouts.webp" alt="Interior Fitouts" class="sector-image" data-image="Workplace Fitouts.webp">
+            <img src="Infill Housing.webp" alt="Infill Housing" class="sector-image" data-image="Infill Housing.webp">
+            <img src="Townhouses.webp" alt="Townhouses" class="sector-image" data-image="Townhouses.webp">
+            <img src="Apartments.webp" alt="Apartments" class="sector-image" data-image="Apartments.webp">
+            <img src="Masterplanning.webp" alt="Urban Planning" class="sector-image" data-image="Masterplanning.webp">
+            <img src="Mixed-Use.webp" alt="Mixed-Use" class="sector-image" data-image="Mixed-Use.webp">
+        </div>
+        
+    </section>
+
+    <!-- Expertise Description Section - appears below grid when clicking What We Do -->
+    <section class="expertise-description-section">
+        <div class="expertise-desc active" data-desc="architecture">
+            <h3>Architecture</h3>
+            <p>We create innovative, functional architecture that balances creativity, technical excellence, and commercial acumen. Specializing in multi-residential, bespoke homes, and commercial projects, we design spaces that enhance how people live and work. Our collaborative approach ensures practical, sustainable, and future-proof solutions, tailored to each project's needs.</p>
+        </div>
+        <div class="expertise-desc" data-desc="interiors">
+            <h3>Interior Architecture</h3>
+            <p>Great design is more than aesthetics—it's about how spaces feel and function. Our interiors seamlessly integrate with architecture, prioritizing materiality, atmosphere, and usability. We craft spaces that are timeless, practical, and reflective of our clients' vision, enhancing comfort and experience.</p>
+        </div>
+        <div class="expertise-desc" data-desc="masterplanning">
+            <h3>Masterplanning</h3>
+            <p>We develop high-performing masterplans that optimize land use while creating vibrant, connected communities. Our strategic approach considers density, feasibility, and long-term value, ensuring well-planned developments. From urban precincts to large-scale residential projects, we bring expertise in efficient, innovative design.</p>
+        </div>
+        <div class="expertise-desc" data-desc="sustainability">
+            <h3>Sustainability</h3>
+            <p>Sustainability is embedded in our approach. With a Homestar Accredited professional, we deliver high-performance, energy-efficient designs. Our in-house energy modeling optimizes building performance, reducing costs and enhancing comfort. We integrate passive design, renewable solutions, and smart materials. We also offer energy modeling as a specialist service.</p>
+        </div>
+    </section>
+
+    <!-- Identity Grid - We Are / Skills / I Am A -->
+    <section class="identity-grid">
+        
+        <!-- Left Column: We Are... (Carousel) -->
+        <div class="identity-column">
+            <p class="we-are-label">We are...</p>
+            <div class="we-are-carousel">
+                <div class="we-are-display">
+                    <div class="we-are-item active" data-identity="architecture" data-index="0">Architects</div>
+                    <div class="we-are-item" data-identity="interiors" data-index="1">Designers</div>
+                    <div class="we-are-item" data-identity="masterplanning" data-index="2">Urban Designers</div>
+                    <div class="we-are-item" data-identity="sustainability" data-index="3">Homestar Assessors</div>
+                </div>
+                <div class="we-are-controls">
+                    <button class="we-are-btn" id="prevWeAre">↑</button>
+                    <button class="we-are-btn" id="nextWeAre">↓</button>
+                    <div class="we-are-dots">
+                        <span class="we-are-dot active" data-index="0"></span>
+                        <span class="we-are-dot" data-index="1"></span>
+                        <span class="we-are-dot" data-index="2"></span>
+                        <span class="we-are-dot" data-index="3"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Middle Column: Skills & Capabilities -->
+        <div class="identity-column">
+            <div class="skills-content active" data-skills="architecture">
+                <p>Our architects, designers and technicians are specialists in understanding sector requirements and client needs. Whether you're a developer, property owner, landlord or business we have dealt with your challenges and can help you navigate them to deliver on your goals and objectives.</p>
+            </div>
+            <div class="skills-content" data-skills="interiors">
+                <p>Our interior designers bring spaces to life through careful material selection, lighting design, and spatial planning. We understand how colour, texture, and form influence human experience, creating environments that are both beautiful and deeply functional for daily use.</p>
+            </div>
+            <div class="skills-content" data-skills="masterplanning">
+                <p>Our urban designers think at the scale of communities and precincts. We balance density with amenity, circulation with destination, and commercial viability with placemaking. From site analysis to regulatory navigation, we create frameworks for successful development.</p>
+            </div>
+            <div class="skills-content" data-skills="sustainability">
+                <p>Our sustainability experts bring technical rigour to green building. With Homestar accreditation, energy modeling capabilities, and deep knowledge of passive design principles, we help you achieve certifications, reduce operating costs, and future-proof your investment.</p>
+            </div>
+        </div>
+        
+        <!-- Right Column: I Am A... -->
+        <div class="identity-column">
+            <p class="i-am-label">I am a...</p>
+            <div class="client-carousel">
+                <div class="client-display">
+                    <a href="multi-residential.html" class="client-item active" data-index="0">Developer <span class="arrow">→</span></a>
+                    <a href="homes.html" class="client-item" data-index="1">Home Owner <span class="arrow">→</span></a>
+                    <a href="commercial.html" class="client-item" data-index="2">Landlord <span class="arrow">→</span></a>
+                    <a href="commercial.html" class="client-item" data-index="3">Tenant <span class="arrow">→</span></a>
+                    <a href="commercial.html" class="client-item" data-index="4">Business Operator <span class="arrow">→</span></a>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="prevClient">↑</button>
+                    <button class="carousel-btn" id="nextClient">↓</button>
+                    <div class="carousel-dots">
+                        <span class="carousel-dot active" data-index="0"></span>
+                        <span class="carousel-dot" data-index="1"></span>
+                        <span class="carousel-dot" data-index="2"></span>
+                        <span class="carousel-dot" data-index="3"></span>
+                        <span class="carousel-dot" data-index="4"></span>
+                    </div>
+                </div>
+                <p class="scroll-hint">Click arrows or dots to find your role</p>
+            </div>
+        </div>
+        
+    </section>
+
+    <!-- Sustainability Callout -->
+    <section class="sustainability-callout">
+        <div class="sustainability-container">
+            <div class="sustainability-content">
+                <h3>Build Sustainably</h3>
+                <p>With a Homestar Accredited professional on our team, we deliver high-performance, energy-efficient designs. Our in-house energy modeling optimizes building performance, reducing costs and enhancing comfort.</p>
+            </div>
+            <div class="sustainability-cta">
+                <a href="sustainability.html" class="btn btn-primary--dark">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2>Ready to Start Your Project?</h2>
+            <p>Let's discuss how our expertise can bring your vision to life.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">Start Your Brief</a>
+                <a href="tel:044711554" class="btn">Call: (04) 4711 554</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <span class="logo">Voxell</span>
+                    <p>2/85 The Terrace<br>Wellington, New Zealand</p>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+                <div class="footer-credentials">
+                    <h4>Credentials</h4>
+                    <div class="credential-badges">
+                        <span>ADNZ Member</span>
+                        <span>NZIA</span>
+                        <span>NZGBC</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Voxell</p>
+                <div class="footer-socials">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sidebar toggle JavaScript -->
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        navToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('open');
+            navToggle.classList.toggle('open');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('open');
+            navToggle.classList.remove('open');
+        });
+    </script>
+
+    <!-- Expertise filtering and image switching -->
+    <script>
+        const expertiseItems = document.querySelectorAll('.expertise-list-item');
+        const sectorItems = document.querySelectorAll('.sector-item');
+        const sectorImages = document.querySelectorAll('.sector-image');
+        const expertiseDescs = document.querySelectorAll('.expertise-desc');
+        const weAreItems = document.querySelectorAll('.we-are-item');
+        const weAreDots = document.querySelectorAll('.we-are-dot');
+        const skillsContents = document.querySelectorAll('.skills-content');
+        
+        // Expertise mapping for carousel sync
+        const expertiseOrder = ['architecture', 'interiors', 'masterplanning', 'sustainability'];
+        let currentWeAreIndex = 0;
+
+        // Filter sectors based on expertise
+        function filterByExpertise(expertise, fromWeAre = false) {
+            // Update active state on expertise items (What We Do)
+            expertiseItems.forEach(item => {
+                item.classList.toggle('active', item.dataset.expertise === expertise);
+            });
+
+            // Filter sector items
+            sectorItems.forEach(item => {
+                const filters = item.dataset.expertiseFilter.split(' ');
+                if (filters.includes(expertise)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+
+            // Show first visible sector's image
+            const firstVisible = document.querySelector('.sector-item:not(.hidden)');
+            if (firstVisible) {
+                showImage(firstVisible.dataset.image);
+                sectorItems.forEach(s => s.classList.remove('active'));
+                firstVisible.classList.add('active');
+            }
+
+            // Show the corresponding description
+            expertiseDescs.forEach(desc => {
+                desc.classList.toggle('active', desc.dataset.desc === expertise);
+            });
+
+            // Update skills section
+            skillsContents.forEach(content => {
+                content.classList.toggle('active', content.dataset.skills === expertise);
+            });
+
+            // Update "We Are" carousel (if not triggered from We Are itself)
+            if (!fromWeAre) {
+                const newIndex = expertiseOrder.indexOf(expertise);
+                if (newIndex !== -1) {
+                    showWeAre(newIndex, true);
+                }
+            }
+        }
+
+        // Show specific image
+        function showImage(imageName) {
+            sectorImages.forEach(img => {
+                img.classList.toggle('active', img.dataset.image === imageName);
+            });
+        }
+
+        // Expertise hover/click events (What We Do)
+        expertiseItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                filterByExpertise(item.dataset.expertise);
+            });
+            
+            item.addEventListener('click', () => {
+                filterByExpertise(item.dataset.expertise);
+            });
+        });
+
+        // Sector item hover - change image
+        sectorItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                sectorItems.forEach(s => s.classList.remove('active'));
+                item.classList.add('active');
+                showImage(item.dataset.image);
+            });
+        });
+
+        // ========== We Are Carousel ==========
+        const prevWeAreBtn = document.getElementById('prevWeAre');
+        const nextWeAreBtn = document.getElementById('nextWeAre');
+
+        function showWeAre(index, skipFilter = false) {
+            const total = weAreItems.length;
+            if (index < 0) index = total - 1;
+            if (index >= total) index = 0;
+            
+            // Update items
+            weAreItems.forEach((item, i) => {
+                item.classList.remove('active', 'prev');
+                if (i === index) {
+                    item.classList.add('active');
+                } else if (i === currentWeAreIndex) {
+                    item.classList.add('prev');
+                }
+            });
+            
+            // Update dots
+            weAreDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            
+            currentWeAreIndex = index;
+            
+            // Update everything else (What We Do, sectors, description, skills)
+            if (!skipFilter) {
+                const expertise = expertiseOrder[index];
+                filterByExpertise(expertise, true);
+            }
+        }
+
+        prevWeAreBtn.addEventListener('click', () => {
+            showWeAre(currentWeAreIndex - 1);
+        });
+
+        nextWeAreBtn.addEventListener('click', () => {
+            showWeAre(currentWeAreIndex + 1);
+        });
+
+        weAreDots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                showWeAre(i);
+            });
+        });
+
+        // Click on We Are item text to select
+        weAreItems.forEach((item, i) => {
+            item.addEventListener('click', () => {
+                showWeAre(i);
+            });
+        });
+
+        // ========== I Am A Carousel ==========
+        const clientItems = document.querySelectorAll('.client-item');
+        const carouselDots = document.querySelectorAll('.carousel-dot');
+        const prevBtn = document.getElementById('prevClient');
+        const nextBtn = document.getElementById('nextClient');
+        let currentClientIndex = 0;
+        const totalClients = clientItems.length;
+
+        function showClient(index) {
+            if (index < 0) index = totalClients - 1;
+            if (index >= totalClients) index = 0;
+            
+            clientItems.forEach((item, i) => {
+                item.classList.remove('active', 'prev');
+                if (i === index) {
+                    item.classList.add('active');
+                } else if (i === currentClientIndex) {
+                    item.classList.add('prev');
+                }
+            });
+            
+            carouselDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            
+            currentClientIndex = index;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            showClient(currentClientIndex - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            showClient(currentClientIndex + 1);
+        });
+
+        carouselDots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                showClient(i);
+            });
+        });
+
+        // Auto-advance I Am A every 4 seconds
+        setInterval(() => {
+            showClient(currentClientIndex + 1);
+        }, 4000);
+
+        // Initialize with Architecture selected
+        filterByExpertise('architecture');
+    </script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainability - Voxell Architecture</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Sustainability page specific styles */
+        .sustainability-hero {
+            background: var(--color-green);
+            color: var(--color-white);
+            padding: 10rem 2rem 4rem;
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        
+        .sustainability-hero h1 {
+            font-size: clamp(2.5rem, 8vw, var(--h1-size));
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        
+        .sustainability-hero .tagline {
+            font-size: var(--body1-size);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        
+        /* Homestar section */
+        .homestar-section {
+            padding: var(--spacing-xl) 2rem;
+            background: var(--color-ivory);
+        }
+        
+        .homestar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        @media (max-width: 900px) {
+            .homestar-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        .homestar-content h2 {
+            font-size: var(--h3-size);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--color-charcoal);
+        }
+        
+        .homestar-content p {
+            font-size: var(--body2-size);
+            line-height: 1.7;
+            color: var(--color-gray);
+            margin-bottom: 1rem;
+        }
+        
+        .homestar-badge-large {
+            background: var(--color-green);
+            color: var(--color-white);
+            padding: 3rem;
+            text-align: center;
+        }
+        
+        .homestar-badge-large .star {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .homestar-badge-large h3 {
+            font-size: var(--h4-size);
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+        
+        .homestar-badge-large p {
+            font-size: var(--body3-size);
+            color: rgba(255,255,255,0.8);
+        }
+        
+        /* Rating options */
+        .ratings-section {
+            padding: var(--spacing-lg) 2rem;
+            background: var(--color-cream);
+        }
+        
+        .ratings-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .ratings-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 900px) {
+            .ratings-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .ratings-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .rating-card {
+            background: var(--color-white);
+            border: 1px solid var(--color-border-light);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all var(--transition);
+        }
+        
+        .rating-card:hover {
+            border-color: var(--color-green);
+        }
+        
+        .rating-card .stars {
+            font-size: 1.5rem;
+            color: var(--color-green);
+            margin-bottom: 0.5rem;
+        }
+        
+        .rating-card h4 {
+            font-size: var(--body2-size);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .rating-card p {
+            font-size: var(--body3-size);
+            color: var(--color-gray);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation - Hamburger menu -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Voxell</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <nav class="sidebar-nav">
+                <a href="expertise.html" class="sidebar-link">Expertise</a>
+                <a href="#projects" class="sidebar-link">Projects</a>
+                <a href="#practice" class="sidebar-link">Practice</a>
+                <a href="ideas.html" class="sidebar-link">Ideas</a>
+                <a href="#contact" class="sidebar-link">Contact</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>info@voxell.co.nz</p>
+                <p>(04) 4711 554</p>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Hero -->
+    <section class="sustainability-hero">
+        <h1>Sustainability</h1>
+        <p class="tagline">Sustainability is embedded in our approach. We deliver high-performance, energy-efficient designs that reduce costs and enhance comfort.</p>
+    </section>
+
+    <!-- Homestar Section -->
+    <section class="homestar-section">
+        <div class="homestar-container">
+            <div class="homestar-content">
+                <h2>Homestar Accredited</h2>
+                <p>With a Homestar Accredited professional on our team, we guide you through the certification process from design through to final accreditation. Homestar is New Zealand's independent rating system for healthier, more efficient homes.</p>
+                <p>A Homestar-rated home is warmer, drier, and cheaper to run. It's better for your health, your wallet, and the environment. For developers, Homestar certification differentiates your product and attracts sustainability-conscious buyers.</p>
+                <p>We integrate Homestar requirements from the outset, ensuring the design achieves your target rating without costly late-stage changes. Our in-house energy modeling validates performance before construction begins.</p>
+            </div>
+            <div class="homestar-badge-large">
+                <div class="star">★</div>
+                <h3>Homestar Accredited</h3>
+                <p>New Zealand Green Building Council</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rating Options -->
+    <section class="ratings-section">
+        <div class="ratings-container">
+            <p class="value-section-title">Homestar Rating Levels</p>
+            <p style="font-size: var(--body2-size); color: var(--color-gray); margin-bottom: 1rem;">Each star represents a step up in health, warmth, and efficiency. We help you choose the right rating for your project and budget.</p>
+            
+            <div class="ratings-grid">
+                <div class="rating-card">
+                    <div class="stars">★★★★★★</div>
+                    <h4>6 Star</h4>
+                    <p>Good — Better than minimum code</p>
+                </div>
+                <div class="rating-card">
+                    <div class="stars">★★★★★★★</div>
+                    <h4>7 Star</h4>
+                    <p>Better — Noticeably warmer & drier</p>
+                </div>
+                <div class="rating-card">
+                    <div class="stars">★★★★★★★★</div>
+                    <h4>8 Star</h4>
+                    <p>Best Practice — High performance</p>
+                </div>
+                <div class="rating-card">
+                    <div class="stars">★★★★★★★★★★</div>
+                    <h4>10 Star</h4>
+                    <p>Excellence — Leading edge</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Energy Modeling -->
+    <section class="value-section">
+        <div class="value-container">
+            <p class="value-section-title">Energy Modeling Services</p>
+            <div class="value-grid">
+                <div class="value-item">
+                    <h4>Thermal Performance Analysis</h4>
+                    <p>We model how your building will perform across seasons, identifying opportunities to reduce heating and cooling loads through smart design choices.</p>
+                </div>
+                <div class="value-item">
+                    <h4>Passive Design Optimization</h4>
+                    <p>Maximising natural heating, cooling, and ventilation to reduce reliance on mechanical systems. Better comfort with lower running costs.</p>
+                </div>
+                <div class="value-item">
+                    <h4>Compliance Modeling</h4>
+                    <p>H1 energy compliance modeling for building consent. We ensure your design meets or exceeds code requirements with documented calculations.</p>
+                </div>
+                <div class="value-item">
+                    <h4>Cost-Benefit Analysis</h4>
+                    <p>Understanding the payback on sustainability investments. We help you make informed decisions about where to invest for maximum impact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainable Design Principles -->
+    <section class="value-section">
+        <div class="value-container">
+            <p class="value-section-title">Our Sustainable Design Principles</p>
+            <ul class="key-messages">
+                <li>Passive solar design — orientation and glazing that works with the sun</li>
+                <li>High-performance thermal envelope — insulation that exceeds code minimums</li>
+                <li>Airtightness — controlled ventilation, not drafts</li>
+                <li>Smart materials — low-toxicity, durable, and responsibly sourced</li>
+                <li>Water efficiency — reducing consumption without compromising amenity</li>
+                <li>Future-proofing — designed for EV charging, solar, and changing needs</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="value-section">
+        <div class="value-container">
+            <p class="value-section-title">Benefits of Building Sustainably</p>
+            <div class="pain-points-grid">
+                <div class="pain-point-card">
+                    <h5>Lower Running Costs</h5>
+                    <p>Energy-efficient homes cost less to heat and cool. Our designs typically achieve 30-50% energy savings compared to code minimum.</p>
+                </div>
+                <div class="pain-point-card">
+                    <h5>Healthier Living</h5>
+                    <p>Better ventilation, warmer temperatures, and reduced moisture mean healthier indoor environments for your family.</p>
+                </div>
+                <div class="pain-point-card">
+                    <h5>Higher Resale Value</h5>
+                    <p>Sustainable homes command premium prices. Homestar certification provides independent verification of your home's performance.</p>
+                </div>
+                <div class="pain-point-card">
+                    <h5>Future Compliance</h5>
+                    <p>Building codes are tightening. Building to higher standards now means your home won't become obsolete as regulations change.</p>
+                </div>
+                <div class="pain-point-card">
+                    <h5>Market Differentiation</h5>
+                    <p>For developers, sustainability certifications differentiate your product and attract a growing segment of conscious buyers.</p>
+                </div>
+                <div class="pain-point-card">
+                    <h5>Reduced Carbon Footprint</h5>
+                    <p>Buildings account for significant carbon emissions. High-performance design reduces your environmental impact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="offer-section">
+        <div class="offer-container">
+            <p class="offer-label">Get Started</p>
+            <h2 class="offer-title">Sustainability Consultation</h2>
+            <p class="offer-description">Whether you're planning a new home, a renovation, or a multi-residential development, we can help you understand your sustainability options and what they mean for your project.</p>
+            <a href="#" class="btn btn-primary--dark btn-large">Book Consultation</a>
+        </div>
+    </section>
+
+    <!-- Related Pages -->
+    <section class="value-section" style="text-align: center;">
+        <div class="value-container">
+            <p class="value-section-title">Explore Our Sectors</p>
+            <p style="font-size: var(--body2-size); color: var(--color-gray); margin-bottom: 2rem;">Sustainability services are available for homes and multi-residential projects.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="homes.html" class="btn">Homes</a>
+                <a href="multi-residential.html" class="btn">Multi-Residential</a>
+                <a href="expertise.html" class="btn">All Expertise</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <span class="logo">Voxell</span>
+                    <p>2/85 The Terrace<br>Wellington, New Zealand</p>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+                <div class="footer-credentials">
+                    <h4>Credentials</h4>
+                    <div class="credential-badges">
+                        <span>ADNZ Member</span>
+                        <span>NZIA</span>
+                        <span>NZGBC</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Voxell</p>
+                <div class="footer-socials">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Sidebar toggle
+        const navToggle = document.getElementById('navToggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        navToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('open');
+            navToggle.classList.toggle('open');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('open');
+            navToggle.classList.remove('open');
+        });
+    </script>
+</body>
+</html>

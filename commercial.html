@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commercial - Voxell Architecture</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation - Hamburger menu -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Voxell</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <nav class="sidebar-nav">
+                <a href="expertise.html" class="sidebar-link">Expertise</a>
+                <a href="#projects" class="sidebar-link">Projects</a>
+                <a href="#practice" class="sidebar-link">Practice</a>
+                <a href="ideas.html" class="sidebar-link">Ideas</a>
+                <a href="#contact" class="sidebar-link">Contact</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>info@voxell.co.nz</p>
+                <p>(04) 4711 554</p>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Hero -->
+    <section class="sector-hero sector-hero--commercial">
+        <h1>Commercial</h1>
+        <p class="tagline">Architecture that drives business success. From workplace fitouts to industrial facilities, we design spaces that perform.</p>
+    </section>
+
+    <!-- Three Column Sector Grid -->
+    <section class="sector-grid" id="sectorGrid">
+        <!-- Left Column: Sectors List -->
+        <div class="sector-grid-column">
+            <p class="sector-grid-label">Sectors</p>
+            
+            <a href="#" class="sector-list-link active" data-sector="fitouts">Commercial Fitouts</a>
+            <a href="#" class="sector-list-link" data-sector="industrial">Industrial</a>
+            <a href="#" class="sector-list-link" data-sector="mixed-use">Mixed-Use</a>
+            <a href="#" class="sector-list-link" data-sector="urban-planning">Urban Planning</a>
+        </div>
+        
+        <!-- Middle Column: Sector Details -->
+        <div class="sector-grid-column">
+            <p class="sector-grid-label">Details</p>
+            
+            <!-- Commercial Fitouts Detail -->
+            <div class="sector-detail active" data-detail="fitouts">
+                <h3 class="sector-detail-title">Commercial Fitouts</h3>
+                <p class="sector-detail-text">Workplace design that enhances productivity, brand expression, and employee wellbeing. From single tenancies to national rollout programs. Single point of contact for consistent delivery across multiple sites.</p>
+                <div class="sector-detail-actions">
+                    <a href="#download-pdf" class="sector-detail-link">
+                        <span class="icon">📄</span> Download: Brand Standards Compliance Guide
+                    </a>
+                    <a href="#offer" class="sector-detail-link">
+                        <span class="icon">→</span> Rollout Program Assessment
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Industrial Detail -->
+            <div class="sector-detail" data-detail="industrial">
+                <h3 class="sector-detail-title">Industrial</h3>
+                <p class="sector-detail-text">Functional, efficient industrial architecture. Warehouses, manufacturing facilities, and logistics centres designed for operational excellence. We understand the economics of industrial development and design for performance.</p>
+                <div class="sector-detail-actions">
+                    <a href="#download-pdf" class="sector-detail-link">
+                        <span class="icon">📄</span> Download: Industrial Design Brief Template
+                    </a>
+                    <a href="#offer" class="sector-detail-link">
+                        <span class="icon">→</span> Request Consultation
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Mixed-Use Detail -->
+            <div class="sector-detail" data-detail="mixed-use">
+                <h3 class="sector-detail-title">Mixed-Use</h3>
+                <p class="sector-detail-text">Complex developments that blend retail, commercial, and residential. Creating vibrant places where people want to work, shop, and live. We navigate the complexity of mixed-use consenting and design integration.</p>
+                <div class="sector-detail-actions">
+                    <a href="#download-pdf" class="sector-detail-link">
+                        <span class="icon">📄</span> Download: Mixed-Use Development Guide
+                    </a>
+                    <a href="#offer" class="sector-detail-link">
+                        <span class="icon">→</span> Feasibility Discussion
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Urban Planning Detail -->
+            <div class="sector-detail" data-detail="urban-planning">
+                <h3 class="sector-detail-title">Urban Planning</h3>
+                <p class="sector-detail-text">Strategic masterplanning for commercial precincts and business parks. Optimising land use while creating connected, sustainable environments. From site analysis to precinct planning, we bring expertise in efficient, innovative design.</p>
+                <div class="sector-detail-actions">
+                    <a href="#download-pdf" class="sector-detail-link">
+                        <span class="icon">📄</span> Download: Commercial Masterplanning Overview
+                    </a>
+                    <a href="#offer" class="sector-detail-link">
+                        <span class="icon">→</span> Masterplan Consultation
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column: Project Images -->
+        <div class="sector-grid-column image-column">
+            <div class="sector-project-image active" data-image="fitouts">
+                <img src="Workplace Fitouts.webp" alt="Commercial Fitout Project">
+                <a href="projects.html" class="sector-project-link">
+                    <span>View Projects</span>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+            <div class="sector-project-image" data-image="industrial">
+                <img src="Mixed-Use.webp" alt="Industrial Project">
+                <a href="projects.html" class="sector-project-link">
+                    <span>View Projects</span>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+            <div class="sector-project-image" data-image="mixed-use">
+                <img src="Mixed-Use.webp" alt="Mixed-Use Project">
+                <a href="projects.html" class="sector-project-link">
+                    <span>View Projects</span>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+            <div class="sector-project-image" data-image="urban-planning">
+                <img src="Masterplanning.webp" alt="Urban Planning Project">
+                <a href="projects.html" class="sector-project-link">
+                    <span>View Projects</span>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Rollup - Horizontal Scroll (7 steps - no Homestar) -->
+    <section class="process-rollup" id="processSection">
+        <div class="process-rollup-container">
+            <div class="process-rollup-header">
+                <p class="process-rollup-title">The Commercial Process</p>
+                <p class="process-rollup-subtitle">For Your Project</p>
+            </div>
+            
+            <!-- Numbers row - horizontal scroll -->
+            <div class="process-steps" id="processSteps">
+                <div class="process-step active" data-step="1">
+                    <div class="process-step-number">1</div>
+                    <span class="click-hint">Click</span>
+                </div>
+                <div class="process-step" data-step="2">
+                    <div class="process-step-number">2</div>
+                    <span class="click-hint">Click</span>
+                </div>
+                <div class="process-step" data-step="3">
+                    <div class="process-step-number">3</div>
+                    <span class="click-hint">Click</span>
+                </div>
+                <div class="process-step" data-step="4">
+                    <div class="process-step-number">4</div>
+                    <span class="click-hint">Click</span>
+                </div>
+                <div class="process-step" data-step="5">
+                    <div class="process-step-number">5</div>
+                    <span class="click-hint">Click</span>
+                </div>
+                <div class="process-step" data-step="6">
+                    <div class="process-step-number">6</div>
+                    <span class="click-hint">Click</span>
+                </div>
+                <div class="process-step" data-step="7">
+                    <div class="process-step-number">7</div>
+                    <span class="click-hint">Click</span>
+                </div>
+            </div>
+            
+            <!-- Content area below numbers -->
+            <div class="process-content-area">
+                <div class="process-detail active" data-process="1">
+                    <h4 class="process-detail-title">Pre-Design<br>& Brief</h4>
+                    <p>Understanding your business requirements, brand standards, and operational needs.</p>
+                    <p>For rollout programs, we establish templated approaches that ensure consistency while accommodating site-specific variations.</p>
+                </div>
+                <div class="process-detail" data-process="2">
+                    <h4 class="process-detail-title">Preliminary<br>Design</h4>
+                    <p>Exploring design options that meet your brief and budget.</p>
+                    <p>For commercial clients, we focus on functionality, brand expression, and cost efficiency. We work to your programme and provide clear deliverables at each stage.</p>
+                </div>
+                <div class="process-detail" data-process="3">
+                    <h4 class="process-detail-title">Developed<br>Design</h4>
+                    <p>Refining the design with detailed specifications and fitout schedules.</p>
+                    <p>We coordinate with your procurement team to align with your preferred suppliers and ensure the design is buildable within your budget.</p>
+                </div>
+                <div class="process-detail" data-process="4">
+                    <h4 class="process-detail-title">Building Consent<br>Documentation</h4>
+                    <p>Preparing consent documentation that addresses commercial compliance requirements.</p>
+                    <p>For multi-site rollouts, we develop standard documentation packages that streamline the consent process across locations.</p>
+                </div>
+                <div class="process-detail" data-process="5">
+                    <h4 class="process-detail-title">Tender</h4>
+                    <p>Comprehensive tender documentation for contractor pricing.</p>
+                    <p>For rollout programs, we maintain relationships with preferred contractors and can manage competitive tendering or negotiated contracts depending on your requirements.</p>
+                </div>
+                <div class="process-detail" data-process="6">
+                    <h4 class="process-detail-title">Construction<br>Observation</h4>
+                    <p>Site monitoring to ensure quality and brand compliance.</p>
+                    <p>For national programs, we coordinate observation across multiple sites simultaneously, providing consistent quality assurance regardless of location.</p>
+                </div>
+                <div class="process-detail" data-process="7">
+                    <h4 class="process-detail-title">Project<br>Completion</h4>
+                    <p>Final inspections, defects management, and handover.</p>
+                    <p>We ensure each site meets your brand standards and operational requirements before sign-off. Documentation packages support your facilities management.</p>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <span>← Scroll to navigate →</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition: Two-Column Driver Section with Auto-Rotation -->
+    <section class="drivers-section" id="driversSection">
+        <div class="drivers-container">
+            <div class="drivers-header">
+                <p class="drivers-label">We Know What Drives Commercial Decisions</p>
+                <div class="drivers-nav">
+                    <button class="drivers-nav-btn prev-btn">←</button>
+                    <button class="drivers-nav-btn next-btn">→</button>
+                </div>
+            </div>
+            
+            <!-- Driver Slides -->
+            <div class="drivers-slides">
+                <div class="driver-slide drivers-content active" data-driver="1">
+                    <div class="driver-title-column">
+                        <h3>Single Point<br>of Contact</h3>
+                    </div>
+                    <div class="driver-description-column">
+                        <p>Managing national rollouts with multiple architects is a nightmare. We provide one team, one point of contact for your entire program — from Auckland to Queenstown.</p>
+                        <p>Our programme management approach means you get regular reporting, milestone tracking, and proactive issue resolution across all sites simultaneously.</p>
+                        <p class="attribution">National Coverage • Programme Management • Consistent Delivery</p>
+                    </div>
+                </div>
+                
+                <div class="driver-slide drivers-content" data-driver="2">
+                    <div class="driver-title-column">
+                        <h3>Brand<br>Consistency</h3>
+                    </div>
+                    <div class="driver-description-column">
+                        <p>Different sites looking different undermines years of brand building. Our templatized design approach ensures consistent delivery everywhere your brand operates.</p>
+                        <p>We develop standard design packages that adapt to site-specific requirements while maintaining your brand standards. Every customer touchpoint looks and feels right.</p>
+                        <p class="attribution">Templatized Design • Brand Compliance • Quality Control</p>
+                    </div>
+                </div>
+                
+                <div class="driver-slide drivers-content" data-driver="3">
+                    <div class="driver-title-column">
+                        <h3>Cost<br>Predictability</h3>
+                    </div>
+                    <div class="driver-description-column">
+                        <p>Unpredictable costs across sites make annual budgeting impossible. Our standardized processes and preferred contractor network provide cost predictability you can plan around.</p>
+                        <p>We've refined our approach over multiple rollout programs, knowing exactly what things cost and where variables occur. Your budget forecasts actually hold.</p>
+                        <p class="attribution">Standardized Processes • Cost Tracking • Budget Reliability</p>
+                    </div>
+                </div>
+                
+                <div class="driver-slide drivers-content" data-driver="4">
+                    <div class="driver-title-column">
+                        <h3>Proven<br>Track Record</h3>
+                    </div>
+                    <div class="driver-description-column">
+                        <p>Talk is cheap. We've delivered 15+ VTNZ locations nationwide, demonstrating exactly what we can do at scale.</p>
+                        <p>Our experience spans automotive, healthcare, government, and retail — each with unique requirements we've learned to navigate efficiently.</p>
+                        <p class="attribution">VTNZ Partnership • 15+ Locations • Multi-Industry Experience</p>
+                    </div>
+                </div>
+                
+                <div class="driver-slide drivers-content" data-driver="5">
+                    <div class="driver-title-column">
+                        <h3>Programme<br>Speed</h3>
+                    </div>
+                    <div class="driver-description-column">
+                        <p>Rollout timelines slip when coordination fails. Our proven processes and pre-established systems mean faster delivery without sacrificing quality.</p>
+                        <p>We can run multiple sites simultaneously because our templates, documentation, and contractor relationships are already in place. You hit your expansion targets.</p>
+                        <p class="attribution">Parallel Delivery • Proven Systems • Timeline Reliability</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="drivers-progress">
+                <span class="drivers-dot active" data-driver="1"></span>
+                <span class="drivers-dot" data-driver="2"></span>
+                <span class="drivers-dot" data-driver="3"></span>
+                <span class="drivers-dot" data-driver="4"></span>
+                <span class="drivers-dot" data-driver="5"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points: Accordion Style (Olive Background) -->
+    <section class="accordion-section" id="painPointsSection">
+        <div class="accordion-container">
+            <p class="accordion-section-title">Industries We Serve</p>
+            
+            <ul class="accordion-list">
+                <li class="accordion-item active" data-item="1">
+                    <div class="accordion-header">
+                        <span class="accordion-number">1</span>
+                        <div class="accordion-title-group">
+                            <h4 class="accordion-title">Automotive</h4>
+                            <span class="accordion-hint">click to expand the panel</span>
+                        </div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>AA, VINZ, dealer networks, tyre chains — we understand the specific requirements of automotive retail and service environments.</p>
+                            <p>Our VTNZ partnership demonstrates our capability in this sector: 15+ locations delivered with brand consistency, operational efficiency, and customer experience at the core of every design.</p>
+                        </div>
+                    </div>
+                </li>
+                
+                <li class="accordion-item" data-item="2">
+                    <div class="accordion-header">
+                        <span class="accordion-number">2</span>
+                        <div class="accordion-title-group">
+                            <h4 class="accordion-title">Healthcare</h4>
+                        </div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Unichem, Life Pharmacy, medical imaging, dental, veterinary, aged care — compliance-driven environments that prioritise patient experience.</p>
+                            <p>Healthcare environments require understanding of infection control, accessibility requirements, and the patient journey. We design spaces that are welcoming while meeting stringent compliance requirements.</p>
+                        </div>
+                    </div>
+                </li>
+                
+                <li class="accordion-item" data-item="3">
+                    <div class="accordion-header">
+                        <span class="accordion-number">3</span>
+                        <div class="accordion-title-group">
+                            <h4 class="accordion-title">Government</h4>
+                        </div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>ACC, NZ Post, Work and Income, Police, councils — public-facing facilities that balance accessibility, security, and operational efficiency.</p>
+                            <p>Government projects require understanding of procurement processes, accessibility standards, and the unique constraints of public sector projects. We navigate these requirements efficiently.</p>
+                        </div>
+                    </div>
+                </li>
+                
+                <li class="accordion-item" data-item="4">
+                    <div class="accordion-header">
+                        <span class="accordion-number">4</span>
+                        <div class="accordion-title-group">
+                            <h4 class="accordion-title">Retail & Hospitality</h4>
+                        </div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Coffee chains, QSR, banking, insurance, real estate — brand-driven environments that create consistent customer experiences nationwide.</p>
+                            <p>Retail environments demand understanding of customer flow, brand expression, and operational efficiency. We design spaces that drive sales while maintaining brand integrity across every location.</p>
+                        </div>
+                    </div>
+                </li>
+                
+                <li class="accordion-item" data-item="5">
+                    <div class="accordion-header">
+                        <span class="accordion-number">5</span>
+                        <div class="accordion-title-group">
+                            <h4 class="accordion-title">Mixed-Use Development</h4>
+                        </div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Complex developments that blend retail, commercial, and residential — creating vibrant places where people want to work, shop, and live.</p>
+                            <p>Mixed-use projects require understanding of multiple user groups, complex consenting pathways, and how different uses interact. We navigate this complexity to create integrated, successful developments.</p>
+                        </div>
+                    </div>
+                </li>
+                
+                <li class="accordion-item" data-item="6">
+                    <div class="accordion-header">
+                        <span class="accordion-number">6</span>
+                        <div class="accordion-title-group">
+                            <h4 class="accordion-title">Industrial & Logistics</h4>
+                        </div>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Warehouses, manufacturing facilities, and logistics centres designed for operational excellence.</p>
+                            <p>Industrial projects are about efficiency and functionality. We understand the economics of industrial development and design for performance — optimising column grids, clear heights, loading configurations, and operational flow.</p>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="featured-projects">
+        <div class="featured-projects-container">
+            <h2>Featured Commercial Projects</h2>
+            <div class="projects-grid">
+                <a href="#" class="project-card">
+                    <div class="project-image" style="background: var(--color-commercial);"></div>
+                    <div class="project-info">
+                        <h4>VTNZ National Rollout</h4>
+                        <span class="project-tag">Commercial Fitout</span>
+                    </div>
+                </a>
+                <a href="#" class="project-card">
+                    <div class="project-image" style="background: var(--color-commercial);"></div>
+                    <div class="project-info">
+                        <h4>Industrial Warehouse</h4>
+                        <span class="project-tag">Industrial</span>
+                    </div>
+                </a>
+                <a href="#" class="project-card">
+                    <div class="project-image" style="background: var(--color-commercial);"></div>
+                    <div class="project-info">
+                        <h4>Mixed-Use Development</h4>
+                        <span class="project-tag">Mixed-Use</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer CTA Section -->
+    <section class="offer-section" id="offer">
+        <div class="offer-container">
+            <p class="offer-label">Rollout Program Offer</p>
+            <h2 class="offer-title">Rollout Program Assessment</h2>
+            <p class="offer-description">Planning a national rollout? Let's discuss your programme requirements, timeline, and how our templatized approach can deliver consistent quality and cost predictability across all your sites.</p>
+            <a href="#" class="btn btn-primary--dark btn-large">Request Assessment</a>
+            <p class="offer-terms">No obligation initial discussion to understand your requirements.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <span class="logo">Voxell</span>
+                    <p>2/85 The Terrace<br>Wellington, New Zealand</p>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+                <div class="footer-credentials">
+                    <h4>Credentials</h4>
+                    <div class="credential-badges">
+                        <span>ADNZ Member</span>
+                        <span>NZIA</span>
+                        <span>NZGBC</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Voxell</p>
+                <div class="footer-socials">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Sectors Button -->
+    <button class="back-to-sectors" id="backToSectors">
+        ↑ Back to Sectors
+    </button>
+
+    <!-- Scripts -->
+    <script>
+        // Sidebar toggle
+        const navToggle = document.getElementById('navToggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        navToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('open');
+            navToggle.classList.toggle('open');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('open');
+            navToggle.classList.remove('open');
+        });
+
+        // Sector grid interaction with project images
+        const sectorLinks = document.querySelectorAll('.sector-list-link');
+        const sectorDetails = document.querySelectorAll('.sector-detail');
+        const sectorImages = document.querySelectorAll('.sector-project-image');
+
+        function updateSectorDisplay(sector) {
+            sectorLinks.forEach(l => l.classList.remove('active'));
+            document.querySelector(`[data-sector="${sector}"]`).classList.add('active');
+            
+            sectorDetails.forEach(d => d.classList.remove('active'));
+            document.querySelector(`[data-detail="${sector}"]`).classList.add('active');
+            
+            sectorImages.forEach(img => img.classList.remove('active'));
+            const projectImage = document.querySelector(`[data-image="${sector}"]`);
+            if (projectImage) projectImage.classList.add('active');
+        }
+
+        sectorLinks.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                updateSectorDisplay(link.dataset.sector);
+            });
+            
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                updateSectorDisplay(link.dataset.sector);
+            });
+        });
+
+        // Process steps interaction with horizontal scroll hijack
+        const processSection = document.getElementById('processSection');
+        const processSteps = document.querySelectorAll('.process-step');
+        const processDetails = document.querySelectorAll('.process-detail');
+        let currentStepIndex = 0;
+        const totalSteps = processSteps.length;
+
+        function showStep(index) {
+            if (index < 0) index = 0;
+            if (index >= totalSteps) index = totalSteps - 1;
+            
+            currentStepIndex = index;
+            
+            processSteps.forEach((s, i) => {
+                s.classList.toggle('active', i === index);
+            });
+            
+            const stepId = processSteps[index].dataset.step;
+            processDetails.forEach(d => d.classList.remove('active'));
+            const detail = document.querySelector(`[data-process="${stepId}"]`);
+            if (detail) detail.classList.add('active');
+        }
+
+        processSteps.forEach((step, index) => {
+            step.addEventListener('click', () => showStep(index));
+        });
+
+        let isInProcessSection = false;
+        let scrollTimeout;
+
+        function checkIfInProcessSection() {
+            const rect = processSection.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            isInProcessSection = rect.top < windowHeight * 0.3 && rect.bottom > windowHeight * 0.5;
+        }
+
+        window.addEventListener('scroll', checkIfInProcessSection);
+        checkIfInProcessSection();
+
+        processSection.addEventListener('wheel', (e) => {
+            checkIfInProcessSection();
+            if (!isInProcessSection) return;
+            
+            const scrollingDown = e.deltaY > 0;
+            const scrollingUp = e.deltaY < 0;
+            
+            if (currentStepIndex === 0 && scrollingUp) return;
+            if (currentStepIndex === totalSteps - 1 && scrollingDown) return;
+            
+            e.preventDefault();
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                if (scrollingDown) showStep(currentStepIndex + 1);
+                else if (scrollingUp) showStep(currentStepIndex - 1);
+            }, 50);
+        }, { passive: false });
+
+        processSection.setAttribute('tabindex', '0');
+        processSection.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                showStep(currentStepIndex + 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                showStep(currentStepIndex - 1);
+            }
+        });
+
+        // Back to sectors button
+        const backToSectors = document.getElementById('backToSectors');
+        const sectorGrid = document.getElementById('sectorGrid');
+
+        window.addEventListener('scroll', () => {
+            const gridBottom = sectorGrid.offsetTop + sectorGrid.offsetHeight;
+            
+            if (window.scrollY > gridBottom) {
+                backToSectors.classList.add('visible');
+            } else {
+                backToSectors.classList.remove('visible');
+            }
+        });
+
+        backToSectors.addEventListener('click', () => {
+            sectorGrid.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // ============================================
+        // Driver Carousel with Auto-Rotation
+        // ============================================
+        const driverSlides = document.querySelectorAll('.driver-slide');
+        const driverDots = document.querySelectorAll('.drivers-dot');
+        const driverPrevBtn = document.querySelector('.drivers-section .prev-btn');
+        const driverNextBtn = document.querySelector('.drivers-section .next-btn');
+        let currentDriverIndex = 0;
+        const totalDrivers = driverSlides.length;
+        let driverAutoRotate;
+
+        function showDriver(index) {
+            if (index < 0) index = totalDrivers - 1;
+            if (index >= totalDrivers) index = 0;
+            
+            currentDriverIndex = index;
+            
+            driverSlides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            
+            driverDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextDriver() {
+            showDriver(currentDriverIndex + 1);
+        }
+
+        function prevDriver() {
+            showDriver(currentDriverIndex - 1);
+        }
+
+        // Auto-rotate every 20 seconds
+        function startDriverAutoRotate() {
+            driverAutoRotate = setInterval(nextDriver, 20000);
+        }
+
+        function stopDriverAutoRotate() {
+            clearInterval(driverAutoRotate);
+        }
+
+        if (driverNextBtn) {
+            driverNextBtn.addEventListener('click', () => {
+                stopDriverAutoRotate();
+                nextDriver();
+                startDriverAutoRotate();
+            });
+        }
+
+        if (driverPrevBtn) {
+            driverPrevBtn.addEventListener('click', () => {
+                stopDriverAutoRotate();
+                prevDriver();
+                startDriverAutoRotate();
+            });
+        }
+
+        driverDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                stopDriverAutoRotate();
+                showDriver(index);
+                startDriverAutoRotate();
+            });
+        });
+
+        startDriverAutoRotate();
+
+        // ============================================
+        // Accordion Toggle
+        // ============================================
+        const accordionItems = document.querySelectorAll('.accordion-item');
+
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            
+            header.addEventListener('click', () => {
+                // Toggle active class
+                const wasActive = item.classList.contains('active');
+                
+                // Close all items
+                accordionItems.forEach(i => i.classList.remove('active'));
+                
+                // Open clicked item if it wasn't already open
+                if (!wasActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

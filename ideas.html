@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideas - Voxell Architecture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation - Hamburger menu -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Voxell</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <nav class="sidebar-nav">
+                <a href="expertise.html" class="sidebar-link">Expertise</a>
+                <a href="#projects" class="sidebar-link">Projects</a>
+                <a href="#practice" class="sidebar-link">Practice</a>
+                <a href="ideas.html" class="sidebar-link">Ideas</a>
+                <a href="#contact" class="sidebar-link">Contact</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>info@voxell.co.nz</p>
+                <p>(04) 4711 554</p>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Hero -->
+    <section class="ideas-hero">
+        <h1>Ideas</h1>
+        <p>Insights on architecture, development economics, and design thinking.</p>
+    </section>
+
+    <!-- ============================================
+         CONTENT PILLAR FILTERS
+         ============================================ -->
+    <div class="ideas-filters">
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="development-economics">Development Economics</button>
+            <button class="filter-btn" data-filter="regulatory">Regulatory</button>
+            <button class="filter-btn" data-filter="design">Design</button>
+            <button class="filter-btn" data-filter="process">Process</button>
+        </div>
+    </div>
+
+    <!-- ============================================
+         IDEAS GRID - Consistent card layout
+         ============================================ -->
+    <section class="ideas-grid">
+        <div class="ideas-container">
+            <!-- Article Card -->
+            <article class="idea-card" data-category="process">
+                <div class="idea-image"></div>
+                <div class="idea-content">
+                    <span class="idea-tag">Process</span>
+                    <h3 class="idea-title">More False Starts Than I Can Count: Ten Years in Business</h3>
+                    <span class="idea-date">December 2025</span>
+                </div>
+            </article>
+
+            <!-- Article Card -->
+            <article class="idea-card" data-category="process">
+                <div class="idea-image"></div>
+                <div class="idea-content">
+                    <span class="idea-tag">Process</span>
+                    <h3 class="idea-title">2024 Reflections: Navigating Challenges and Embracing Opportunities</h3>
+                    <span class="idea-date">January 2025</span>
+                </div>
+            </article>
+
+            <!-- Article Card -->
+            <article class="idea-card" data-category="regulatory">
+                <div class="idea-image"></div>
+                <div class="idea-content">
+                    <span class="idea-tag">Regulatory</span>
+                    <h3 class="idea-title">Wellington City Council District Plan Changes</h3>
+                    <span class="idea-date">October 2024</span>
+                </div>
+            </article>
+
+            <!-- Article Card -->
+            <article class="idea-card" data-category="development-economics">
+                <div class="idea-image"></div>
+                <div class="idea-content">
+                    <span class="idea-tag">Development Economics</span>
+                    <h3 class="idea-title">Medium Density Housing: Optimizing Yield Without Compromising Quality</h3>
+                    <span class="idea-date">August 2024</span>
+                </div>
+            </article>
+
+            <!-- Article Card -->
+            <article class="idea-card" data-category="design">
+                <div class="idea-image"></div>
+                <div class="idea-content">
+                    <span class="idea-tag">Design</span>
+                    <h3 class="idea-title">Seaview House Wins ADNZ Award</h3>
+                    <span class="idea-date">June 2024</span>
+                </div>
+            </article>
+
+            <!-- Article Card -->
+            <article class="idea-card" data-category="process">
+                <div class="idea-image"></div>
+                <div class="idea-content">
+                    <span class="idea-tag">Process</span>
+                    <h3 class="idea-title">Steve Certified as Homestar Assessor</h3>
+                    <span class="idea-date">May 2024</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ============================================
+         NEWSLETTER SIGNUP - Mid-page
+         ============================================ -->
+    <section class="newsletter-section">
+        <h3>Subscribe for Architecture & Development Insights</h3>
+        <p>Monthly updates on design thinking, regulatory changes, and industry trends.</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- More Articles -->
+    <section class="ideas-grid">
+        <div class="ideas-container">
+            <!-- Project Showcase Card -->
+            <article class="idea-card" data-category="design">
+                <div class="idea-image" style="background: #393D2B;"></div>
+                <div class="idea-content">
+                    <span class="idea-tag" style="color: #393D2B;">Project Showcase</span>
+                    <h3 class="idea-title">The Grove: A Drawing Board Deep Dive</h3>
+                    <span class="idea-date">April 2024</span>
+                </div>
+            </article>
+
+            <!-- Article Card -->
+            <article class="idea-card" data-category="process">
+                <div class="idea-image"></div>
+                <div class="idea-content">
+                    <span class="idea-tag">Process</span>
+                    <h3 class="idea-title">LBP Certified: What It Means for Your Project</h3>
+                    <span class="idea-date">March 2024</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <span class="logo">Voxell</span>
+                    <p>2/85 The Terrace<br>Wellington, New Zealand</p>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+                <div class="footer-credentials">
+                    <h4>Credentials</h4>
+                    <div class="credential-badges">
+                        <span>ADNZ Member</span>
+                        <span>NZIA</span>
+                        <span>NZGBC</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Voxell</p>
+                <div class="footer-socials">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sidebar toggle JavaScript -->
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        navToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('open');
+            navToggle.classList.toggle('open');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('open');
+            navToggle.classList.remove('open');
+        });
+    </script>
+
+    <!-- Filter JavaScript -->
+    <script>
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const ideaCards = document.querySelectorAll('.idea-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Filter cards
+                const filter = btn.dataset.filter;
+                
+                ideaCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
